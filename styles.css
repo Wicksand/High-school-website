@@ -753,10 +753,10 @@ h1,
   }
 
   .hero {
-    height: calc(100vh - var(--header-h, 72px) - var(--page-menu-collapsed-h, 52px));
-    height: calc(100svh - var(--header-h, 72px) - var(--page-menu-collapsed-h, 52px));
-    height: calc(100dvh - var(--header-h, 72px) - var(--page-menu-collapsed-h, 52px));
-    min-height: 0;
+    /* The measured header height includes the sponsor carousel when visible. */
+    min-height: calc(100vh - var(--header-h, 72px));
+    min-height: calc(100svh - var(--header-h, 72px));
+    min-height: calc(100dvh - var(--header-h, 72px));
     background-position: 58% center;
   }
 
@@ -876,10 +876,6 @@ h1,
   }
 
   .hero {
-    height: calc(100vh - var(--header-h, 72px) - var(--page-menu-collapsed-h, 52px));
-    height: calc(100svh - var(--header-h, 72px) - var(--page-menu-collapsed-h, 52px));
-    height: calc(100dvh - var(--header-h, 72px) - var(--page-menu-collapsed-h, 52px));
-    min-height: 0;
     background-position: 62% center;
   }
 

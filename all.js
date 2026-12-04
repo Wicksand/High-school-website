@@ -33,8 +33,8 @@ const sharedFooter = `
         <span><strong>THUNDER RIDGE FOOTBALL</strong><small>BOOSTER CLUB</small></span>
       </a>
       <nav class="footer-links" aria-label="External school links">
-        <a href="https://www.thunderridgetitans.com/" target="_blank" rel="noreferrer">Thunder Ridge High School</a>
-        <a href="https://ps.d93.k12.id.us/" target="_blank" rel="noreferrer">PowerSchool - Bonneville Joint School District 93</a>
+        <a href="https://www.thunderridgetitans.com/" target="_blank" rel="noreferrer" data-href="footer_link_1_url" data-content="footer_link_1_label">Thunder Ridge High School</a>
+        <a href="https://ps.d93.k12.id.us/" target="_blank" rel="noreferrer" data-href="footer_link_2_url" data-content="footer_link_2_label">PowerSchool - Bonneville Joint School District 93</a>
       </nav>
     </div>
   </footer>
@@ -351,4 +351,95 @@ window.addEventListener('resize', () => {
   }
 
   init();
+})();
+
+
+// ===== Editable site text (Google Sheet tab with "key" and "value" columns) =====
+// data-content="key"  -> the element's text comes from the sheet
+// data-href="key"     -> the element's link comes from the sheet
+// Empty cell = keep the default written in the HTML. Type "hide" to hide that element.
+(() => {
+  // Published CSV link of the tab that holds the key/value rows (same tab as the announcement)
+  const SITE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTbuSz2W3-9TrBprkb3iMMsOYp5wBmMDHrBJVXlA_JiE3yUgmEyAVZjR0CTnjHuxtz7Tbhdp8PzNKjC/pub?gid=0&single=true&output=csv';
+  const CACHE_KEY = 'tr-site-content';
+  const HIDE = /^(no|n|false|hide)$/i;
+  const SAFE_LINK = /^(https?:\/\/|mailto:|tel:)/i;
+
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = '', inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i], n = text[i + 1];
+      if (inQ) {
+        if (c === '"' && n === '"') { cell += '"'; i++; }
+        else if (c === '"') inQ = false;
+        else cell += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && n === '\n') i++;
+        row.push(cell); rows.push(row); row = []; cell = '';
+      } else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  async function loadRows(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Sheet request failed: ' + res.status);
+    const [head, ...body] = parseCSV(await res.text());
+    const keys = head.map((h) => h.trim().toLowerCase());
+    return body
+      .filter((r) => r.some((c) => c.trim()))
+      .map((r) => Object.fromEntries(keys.map((k, i) => [k, (r[i] || '').trim()])));
+  }
+
+  function apply(data) {
+    const get = (k) => (data[String(k).toLowerCase()] || '').trim();
+    const hide = (n) => { n.style.display = 'none'; };
+    const reveal = (n) => {
+      n.removeAttribute('hidden');
+      const p = n.closest('p[hidden]');
+      if (p) p.removeAttribute('hidden');
+    };
+
+    document.querySelectorAll('[data-content]').forEach((n) => {
+      const v = get(n.dataset.content);
+      if (!v) return;
+      if (HIDE.test(v)) return hide(n);
+      n.textContent = v;
+      if (v.includes('\n')) n.style.whiteSpace = 'pre-line'; // line breaks typed in the cell
+    });
+    document.querySelectorAll('[data-href]').forEach((n) => {
+      const v = get(n.dataset.href);
+      if (!v) return;
+      if (HIDE.test(v)) return hide(n);
+      if (SAFE_LINK.test(v)) n.href = v;
+    });
+    document.querySelectorAll('[data-mailto]').forEach((n) => {
+      const v = get(n.dataset.mailto);
+      if (!v || HIDE.test(v)) return;
+      n.href = 'mailto:' + v; n.textContent = v; reveal(n);
+    });
+    document.querySelectorAll('[data-tel]').forEach((n) => {
+      const v = get(n.dataset.tel);
+      if (!v || HIDE.test(v)) return;
+      n.href = 'tel:' + v.replace(/[^\d+]/g, ''); n.textContent = v; reveal(n);
+    });
+  }
+
+  // Show the last-known text instantly (avoids a flash of the defaults), then refresh from the sheet
+  let cached = {};
+  try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; } catch (e) { /* ignore */ }
+  apply(cached);
+
+  // Other scripts (like the calendar) can wait on window.siteContent
+  window.siteContent = loadRows(SITE_SHEET_URL)
+    .then((rows) => {
+      const data = Object.fromEntries(rows.filter((r) => r.key).map((r) => [r.key.toLowerCase(), r.value || '']));
+      apply(data);
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) { /* storage blocked */ }
+      return data;
+    })
+    .catch((e) => { console.warn('site content', e); return cached; });
 })();

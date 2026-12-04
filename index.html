@@ -21,24 +21,24 @@
   <main id="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-content">
-        <p class="eyebrow">HOME OF THE TITANS</p>
-        <h1 id="hero-title">One Team.<br><span>One Ridge.</span></h1>
-        <p class="hero-copy">One football community, from the first whistle to Friday night lights.</p>
+        <p class="eyebrow" data-content="hero_eyebrow">HOME OF THE TITANS</p>
+        <h1 id="hero-title"><em style="font-style:normal" data-content="hero_line1">One Team.</em><br><span data-content="hero_line2">One Ridge.</span></h1>
+        <p class="hero-copy" data-content="hero_text">One football community, from the first whistle to Friday night lights.</p>
         <div class="hero-actions">
           <!-- This commented out code will go to the schedule and programs sections of the site. They have not been created yet. -->
           <!-- <a class="button button-light" href="#schedule">Explore schedules</a>
           <a class="hero-link" href="#programs">Meet our programs <span aria-hidden="true">→</span></a> -->
         </div>
       </div>
-      <div class="hero-caption"><span>THUNDER RIDGE · IDAHO FALLS</span><span>HIGH SCHOOL + GRID KIDS</span></div>
+      <div class="hero-caption"><span data-content="hero_caption_left">THUNDER RIDGE · IDAHO FALLS</span><span data-content="hero_caption_right">HIGH SCHOOL + GRID KIDS</span></div>
     </section>
 
     <section id="updates" class="section announcement-section">
       <div class="wrap announcement-grid"><div>
-        <p class="eyebrow dark-eyebrow">FROM THE BOOSTER CLUB</p>
-        <h2 id="announcement-title">Together for every Titan.</h2>
+        <p class="eyebrow dark-eyebrow" data-content="announcement_eyebrow">FROM THE BOOSTER CLUB</p>
+        <h2 id="announcement-title" data-content="headline">Together for every Titan.</h2>
       </div>
-      <p id="announcement-copy">Welcome to the football home for Thunder Ridge families. Find team schedules, program information, registration, and available spiritwear reservations in one place.</p>
+      <p id="announcement-copy" data-content="text">Welcome to the football home for Thunder Ridge families. Find team schedules, program information, registration, and available spiritwear reservations in one place.</p>
     </div>
     </section>
 
@@ -47,8 +47,8 @@
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="eyebrow dark-eyebrow">ON THE CALENDAR</p>
-            <h2>Game days &amp; events</h2>
+            <p class="eyebrow dark-eyebrow" data-content="schedule_eyebrow">ON THE CALENDAR</p>
+            <h2 data-content="schedule_heading">Game days &amp; events</h2>
           </div>
           <div class="view-toggle" role="group" aria-label="Schedule view">
             <button class="is-active" type="button" data-mode="AGENDA" aria-pressed="true">List</button>
@@ -119,14 +119,14 @@
     <section id="registration" class="section registration-section">
       <div class="wrap form-layout">
         <div class="form-intro">
-          <p class="eyebrow">JOIN THE TEAM</p>
-          <h2>Registration starts here.</h2>
-          <p>Share your family's contact information and the program you're interested in. This presentation demo does not send or save participant information.</p>
+          <p class="eyebrow" data-content="registration_eyebrow">JOIN THE TEAM</p>
+          <h2 data-content="registration_heading">Registration starts here.</h2>
+          <p data-content="registration_text">Sign up your player for the season using the registration form.</p>
           <!-- <div class="form-note">Registration details and the final submission process are pending confirmation with the club.</div> -->
         </div>
 
         <div id="box">
-        <a href = "https://docs.google.com/forms/d/e/1FAIpQLSeZ1qJvXrP55KNT7GYqI1KfH-Id_S0xqBunU79xiMpXvl-VNA/viewform?usp=publish-editor" id="temp_button" class="button button-red">Registration Forms</a>
+        <a href = "https://docs.google.com/forms/d/e/1FAIpQLSeZ1qJvXrP55KNT7GYqI1KfH-Id_S0xqBunU79xiMpXvl-VNA/viewform?usp=publish-editor" id="temp_button" class="button button-red" data-href="registration_url" data-content="registration_button">Registration Forms</a>
         </div>
         
         <!-- <form id="registration-form" class="club-form">
@@ -211,18 +211,23 @@
     <section id="about" class="community-band">
       <div class="wrap community-inner">
         <div>
-          <p class="eyebrow">TITANS TOGETHER</p>
-          <h2>Friday nights are<br>better together.</h2>
+          <p class="eyebrow" data-content="about_eyebrow">TITANS TOGETHER</p>
+          <h2 data-content="about_heading">Friday nights are<br>better together.</h2>
         </div>
         <div>
-          <p>Follow the Booster Club for community updates, program news, and the latest from the sidelines.</p>
+          <p data-content="about_text">Follow the Booster Club for community updates, program news, and the latest from the sidelines.</p>
           <!-- The following social media links connect to the official Facebook and Instagram pages of the Thunder Ridge Football Booster Club. -->
-          <a class="social-link" href="https://www.facebook.com/p/Thunder-Ridge-Football-Booster-Club-61588914284261/" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook">
+          <a class="social-link" data-href="facebook_url" href="https://www.facebook.com/p/Thunder-Ridge-Football-Booster-Club-61588914284261/" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2.1h-3v3.2h3V21h3.9z"/></svg>
           </a>
-          <a class="social-link" href="https://www.instagram.com/thunderridge_football/" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram">
+          <a class="social-link" data-href="instagram_url" href="https://www.instagram.com/thunderridge_football/" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
           </a>
+          <p class="contact-line" style="margin-top:16px" hidden>
+            <span data-content="contact_label">Questions? Contact the Booster Club:</span>
+            <a data-mailto="contact_email" style="color:inherit;margin-left:8px" hidden></a>
+            <a data-tel="contact_phone" style="color:inherit;margin-left:8px" hidden></a>
+          </p>
         </div>
       </div>
     </section>

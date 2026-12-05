@@ -9,7 +9,7 @@ const sharedHeader = `
   </div>
     <div class="wrap header-main">
       <a class="brand" href="index.html#home" aria-label="Thunder Ridge Football home">
-        <span class="brand-mark" aria-hidden="true">TR</span>
+        <img class="brand-mark" src="favicon.svg" alt="" aria-hidden="true">
         <span><strong>THUNDER RIDGE</strong><small>FOOTBALL · TITANS</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Open site menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -29,7 +29,7 @@ const sharedFooter = `
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="brand brand-footer" href="index.html#home" aria-label="Thunder Ridge Football home">
-        <span class="brand-mark" aria-hidden="true">TR</span>
+        <img class="brand-mark" src="favicon_white.svg?" alt="" aria-hidden="true">
         <span><strong>THUNDER RIDGE FOOTBALL</strong><small>BOOSTER CLUB</small></span>
       </a>
       <nav class="footer-links" aria-label="External school links">

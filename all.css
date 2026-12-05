@@ -26,14 +26,10 @@
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 49px;
   aspect-ratio: 1;
-  color: #fff;
-  background: var(--red);
-  font: 800 22px var(--display);
-  clip-path: polygon(50% 0,100% 17%,91% 73%,50% 100%,9% 73%,0 17%);
+  flex: none;
 }
 
 .brand strong,
@@ -144,7 +140,6 @@
 
 .brand-footer .brand-mark {
   width: 39px;
-  font-size: 18px;
 }
 
 .brand-footer strong {

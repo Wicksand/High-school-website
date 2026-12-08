@@ -476,9 +476,13 @@ window.addEventListener('resize', () => {
   // Called by each page's script once its sheet rows are loaded
   window.setPageHero = (rows) => {
     const values = {};
-    Object.entries(COLUMNS).forEach(([key, col]) => {
-      const row = rows.find((r) => (r[col] || '').trim());
-      values[key] = row ? row[col].trim() : '';
+        Object.entries(COLUMNS).forEach(([key, name]) => {
+      // Key/Value rows: a "Key" cell of e.g. "hero eyebrow" with the text in the "Value" cell
+      let row = rows.find((r) => (r.key || '').toLowerCase() === name && (r.value || '').trim());
+      if (row) { values[key] = row.value.trim(); return; }
+      // Or a column whose header is e.g. "hero eyebrow"
+      row = rows.find((r) => (r[name] || '').trim());
+      values[key] = row ? row[name].trim() : '';
     });
     apply(values);
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(values)); } catch (e) { /* storage blocked */ }

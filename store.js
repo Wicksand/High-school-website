@@ -178,6 +178,7 @@ async function loadStore() {
     grid.appendChild(el('p', 'store-status', 'Items could not be loaded right now. Please try again later.'));
     return;
   }
+    window.setPageHero?.(rows);
 
   storeItems = rows
     .filter((r) => r.name && !/^(no|n|false|hide)$/i.test(r.show || ''))

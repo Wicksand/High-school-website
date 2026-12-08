@@ -443,3 +443,44 @@ window.addEventListener('resize', () => {
     })
     .catch((e) => { console.warn('site content', e); return cached; });
 })();
+
+// ===== Editable page hero (child pages) =====
+// Each page's own sheet tab can have these columns: "hero eyebrow", "hero heading", "hero text".
+// The first non-empty cell in each column is used (put it in row 2, or any row).
+// Empty = keep the default in the HTML. Type "hide" to hide that element.
+(() => {
+  const HIDE = /^(no|n|false|hide)$/i;
+  const CACHE_KEY = 'tr-hero-' + currentPage;
+  const COLUMNS = { eyebrow: 'hero eyebrow', heading: 'hero heading', text: 'hero text' };
+  const nodes = document.querySelectorAll('[data-hero]');
+  if (!nodes.length) return;
+
+  nodes.forEach((n) => { n.dataset.default = n.textContent; });
+
+  function apply(values) {
+    nodes.forEach((n) => {
+      n.textContent = n.dataset.default;   // start from the HTML default
+      n.style.display = '';
+      n.style.whiteSpace = '';
+      const v = (values[n.dataset.hero] || '').trim();
+      if (!v) return;
+      if (HIDE.test(v)) { n.style.display = 'none'; return; }
+      n.textContent = v;
+      if (v.includes('\n')) n.style.whiteSpace = 'pre-line';
+    });
+  }
+
+  // Last-known text first (avoids a flash of the defaults)
+  try { apply(JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}); } catch (e) { /* ignore */ }
+
+  // Called by each page's script once its sheet rows are loaded
+  window.setPageHero = (rows) => {
+    const values = {};
+    Object.entries(COLUMNS).forEach(([key, col]) => {
+      const row = rows.find((r) => (r[col] || '').trim());
+      values[key] = row ? row[col].trim() : '';
+    });
+    apply(values);
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(values)); } catch (e) { /* storage blocked */ }
+  };
+})();

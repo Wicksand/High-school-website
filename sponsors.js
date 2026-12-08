@@ -102,6 +102,8 @@
       return;
     }
 
+    window.setPageHero?.(rows);
+
     const sponsors = rows
       .map((r) => ({
         name: r.name || '',

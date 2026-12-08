@@ -63,6 +63,8 @@ async function loadGallery() {
     return;
   }
 
+  window.setPageHero?.(rows);
+
   photos = rows
     .map((r) => ({
       link: r['image link'] || r.image || '',

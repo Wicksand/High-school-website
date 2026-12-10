@@ -73,6 +73,10 @@
 }
 
 @media (max-width: 800px) {
+  .sponsor-visit-arrow {
+    display: none;
+  }
+
   .sponsor-body {
     gap: 16px;
   }

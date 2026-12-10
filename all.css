@@ -311,6 +311,7 @@ p {
   font-size: 44px;
 }
 
+.text-field,
 .schedule-controls select,
 .club-form input,
 .club-form select,
@@ -370,6 +371,48 @@ p {
 .button-dark:hover,
 .button-dark:focus-visible {
   background: var(--royal-blue-hover);
+}
+
+/* Text entry uses the same mobile sizing, corners, and focus colors as actions. */
+@media (max-width: 800px) {
+  input.text-field,
+  select.text-field,
+  textarea.text-field {
+    min-height: 58px;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .06);
+    font-size: 16px;
+    line-height: 1.4;
+    transition: border-color .18s, box-shadow .18s;
+  }
+
+  .text-field::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  .text-field:focus {
+    border-color: var(--focus);
+    outline: 3px solid color-mix(in srgb, var(--focus) 25%, transparent);
+    outline-offset: 2px;
+  }
+
+  textarea.text-field {
+    min-height: 116px;
+    resize: vertical;
+  }
+
+  .text-field:disabled {
+    background: var(--paper);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
 }
 
 /* Reusable content actions. Use .page-link on anchors and .button on buttons.

@@ -36,7 +36,7 @@
   </main>
 
   <!-- Reservation list bar (appears once something is added) -->
-  <div id="cart-bar" class="cart-bar" hidden>
+  <div id="cart-bar" class="cart-bar actions-on-dark" hidden>
   <div class="wrap cart-bar-inner">
     <div class="cart-summary">
       <span class="cart-icon" aria-hidden="true">
@@ -45,7 +45,7 @@
       </span>
       <span id="cart-count" aria-live="polite"></span>
     </div>
-    <button type="button" id="cart-open" class="cart-checkout">
+    <button type="button" id="cart-open" class="cart-checkout button button--emphasized">
       Review reservation <span aria-hidden="true">→</span>
     </button>
   </div>
@@ -62,8 +62,8 @@
         <button type="button" class="reserve-close" aria-label="Close">×</button>
       </div>
       <div class="form-row">
-        <label id="add-size-field">Size<select name="size"></select></label>
-        <label>Quantity<input name="quantity" type="number" min="1" max="10" value="1" required></label>
+        <label id="add-size-field">Size<select class="text-field" name="size"></select></label>
+        <label>Quantity<input class="text-field" name="quantity" type="number" min="1" max="10" value="1" required></label>
       </div>
       <button class="button button-dark" type="submit">Add to list</button>
       <p class="form-feedback" aria-live="polite"></p>
@@ -83,9 +83,9 @@
 
       <div id="cart-list" class="cart-list"></div>
 
-      <label>Your name<input name="name" autocomplete="name" required></label>
-      <label>Email address<input name="email" type="email" autocomplete="email" required></label>
-      <label>Notes (optional)<input name="notes" placeholder="Player name, number, etc."></label>
+      <label>Your name<input class="text-field" name="name" autocomplete="name" required></label>
+      <label>Email address<input class="text-field" name="email" type="email" autocomplete="email" required></label>
+      <label>Notes (optional)<input class="text-field" name="notes" placeholder="Player name, number, etc."></label>
 
       <div class="hp-field" aria-hidden="true">
         <label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>

@@ -78,7 +78,10 @@
     if (s.message) body.appendChild(el('p', 'sponsor-message', s.message));
 
     if (/^https?:\/\//i.test(s.link)) {
-      const a = el('a', 'sponsor-visit page-link', 'Visit website →');
+      const a = el('a', 'sponsor-visit page-link', 'Visit website');
+      const arrow = el('span', 'sponsor-visit-arrow', '→');
+      arrow.setAttribute('aria-hidden', 'true');
+      a.appendChild(arrow);
       a.href = s.link;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';

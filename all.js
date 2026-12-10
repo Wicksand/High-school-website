@@ -9,18 +9,24 @@ const sharedHeader = `
   </div>
     <div class="wrap header-main">
       <a class="brand" href="index.html#home" aria-label="Thunder Ridge Football home">
-        <img class="brand-mark" src="favicon.svg" alt="" aria-hidden="true">
+        <img class="brand-mark" data-theme-logo src="favicon.svg" alt="" aria-hidden="true">
         <span><strong>THUNDER RIDGE</strong><small>FOOTBALL · TITANS</small></span>
       </a>
-      <button class="menu-toggle" type="button" aria-label="Open site menu" aria-expanded="false" aria-controls="mobile-drawer">
-        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <a href="index.html#home" data-page="home">Home</a>
         <a href="storefront.html" data-page="storefront">Storefront</a>
         <a href="gallary.html" data-page="gallery">Gallery</a>
         <a href="sponsors.html" data-page="sponsors">Sponsors</a>
       </nav>
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch to dark mode">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.7 13A8.7 8.7 0 0 1 11 3.3 8.8 8.8 0 1 0 20.7 13Z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Open site menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
     </div>
   </header>
 `;
@@ -60,6 +66,42 @@ const PAGE_PATHS = {
 // Add shared elements before page-specific scripts initialize.
 document.body.insertAdjacentHTML('afterbegin', sharedHeader);
 document.body.insertAdjacentHTML('beforeend', sharedFooter);
+
+// Follow the browser preference until the visitor chooses a mode.
+const themeStorageKey = 'tr-color-mode';
+const browserTheme = window.matchMedia('(prefers-color-scheme: dark)');
+const themeToggle = document.querySelector('.theme-toggle');
+let chosenTheme = null;
+try {
+  const savedTheme = localStorage.getItem(themeStorageKey);
+  if (savedTheme === 'light' || savedTheme === 'dark') chosenTheme = savedTheme;
+} catch (error) { /* Continue when browser storage is unavailable. */ }
+
+function applyTheme() {
+  const theme = chosenTheme || (browserTheme.matches ? 'dark' : 'light');
+  const isDark = theme === 'dark';
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute('aria-checked', String(isDark));
+  themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+  document.querySelector('[data-theme-logo]').src = isDark ? 'favicon_white.svg' : 'favicon.svg';
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.content = isDark ? '#101c2c' : '#00357f';
+}
+
+applyTheme();
+themeToggle.addEventListener('click', () => {
+  chosenTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem(themeStorageKey, chosenTheme); } catch (error) { /* Keep the current choice for this page. */ }
+  applyTheme();
+});
+browserTheme.addEventListener('change', () => {
+  if (!chosenTheme) applyTheme();
+});
+window.addEventListener('storage', (event) => {
+  if (event.key !== themeStorageKey && event.key !== null) return;
+  chosenTheme = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
+  applyTheme();
+});
 
 // Keep keyboard shortcuts first in the tab order on every page.
 const mainContent = document.querySelector('main');

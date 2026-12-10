@@ -19,7 +19,7 @@
 .sponsor-card {
   display: flex;
   flex-direction: column;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 4px solid var(--royal-blue);
 }
@@ -62,14 +62,14 @@
 
 .sponsor-message {
   margin: 0 0 16px;
-  color: var(--steel-gray);
+  color: var(--muted);
   font-size: 15px;
   white-space: pre-line;
 }
 
 .sponsor-visit {
   margin-top: auto;
-  color: var(--royal-blue);
+  color: var(--link);
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;

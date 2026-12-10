@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   color: var(--white);
-  background-color: var(--navy);
+  background-color: var(--dark-blue);
   background-position: center 48%;
 }
 
@@ -34,7 +34,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, var(--navy) 0%, rgba(var(--dark-blue-rgb), .96) 28%, rgba(var(--dark-blue-rgb), .78) 45%, rgba(var(--dark-blue-rgb), .3) 65%, rgba(var(--dark-blue-rgb), 0) 85%);
+  background: linear-gradient(90deg, var(--dark-blue) 0%, rgba(var(--dark-blue-rgb), .96) 28%, rgba(var(--dark-blue-rgb), .78) 45%, rgba(var(--dark-blue-rgb), .3) 65%, rgba(var(--dark-blue-rgb), 0) 85%);
   pointer-events: none;
 }
 
@@ -43,7 +43,7 @@
 }
 
 .hero .eyebrow {
-  color: var(--light-blue);
+  color: var(--accent);
 }
 
 .hero h1 {
@@ -55,13 +55,13 @@
 }
 
 .hero h1 span {
-  color: var(--light-blue);
+  color: var(--accent);
 }
 
 .hero-copy {
   max-width: 510px;
   margin-bottom: 28px;
-  color: var(--silver-soft);
+  color: var(--on-dark-muted);
   font-size: 19px;
 }
 
@@ -116,7 +116,7 @@
 .announcement-grid>p {
   max-width: 520px;
   margin: 8px 0;
-  color: var(--steel-gray);
+  color: var(--muted);
   font-size: 18px;
 }
 
@@ -129,7 +129,7 @@
   min-width: 85px;
   padding: 10px 15px;
   border: 0;
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   font-weight: 700;
   cursor: pointer;
@@ -156,7 +156,7 @@
 
 .sample-label {
   margin-left: auto;
-  color: var(--steel-gray);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 500;
 }
@@ -180,7 +180,7 @@
 
 .event-row time {
   text-align: center;
-  color: var(--royal-blue);
+  color: var(--link);
   font: 700 32px/.9 var(--display);
 }
 
@@ -192,7 +192,7 @@
 }
 
 .event-type {
-  color: var(--royal-blue);
+  color: var(--link);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .13em;
@@ -236,14 +236,14 @@
 .calendar-cell strong {
   display: block;
   margin-bottom: 5px;
-  color: var(--royal-blue);
+  color: var(--link);
 }
 
 .calendar-cell span {
   display: block;
   margin: 4px 0;
   padding: 4px;
-  background: var(--silver-soft);
+  background: var(--paper);
 }
 
 .calendar-head {
@@ -281,7 +281,7 @@
 }
 
 .program-kicker {
-  color: var(--light-blue);
+  color: var(--accent);
 }
 
 .program-block h3 {
@@ -292,7 +292,7 @@
 
 .program-block>p {
   margin-bottom: 22px;
-  color: var(--silver-soft);
+  color: var(--on-dark-muted);
 }
 
 .grade-list {
@@ -358,7 +358,7 @@
 .form-note {
   margin-top: 25px;
   padding: 12px 14px;
-  border-left: 3px solid var(--light-blue);
+  border-left: 3px solid var(--accent);
   background: var(--dark-blue);
   font-size: 13px;
 }
@@ -390,15 +390,15 @@
   align-items: center;
   gap: 18px;
   padding: 21px 0;
-  border-top: 1px solid var(--silver);
+  border-top: 1px solid var(--line);
 }
 
 .merch-item:last-child {
-  border-bottom: 1px solid var(--silver);
+  border-bottom: 1px solid var(--line);
 }
 
 .merch-number {
-  color: var(--royal-blue);
+  color: var(--link);
   font: 600 23px var(--display);
 }
 
@@ -415,14 +415,14 @@
 }
 
 .merch-price {
-  color: var(--royal-blue);
+  color: var(--link);
   font-size: 13px;
   font-weight: 700;
 }
 
 .reservation-form {
   padding: 26px;
-  background: var(--white);
+  background: var(--surface);
   border-top: 4px solid var(--royal-blue);
 }
 
@@ -440,7 +440,7 @@
 }
 
 .reservation-form .form-feedback {
-  color: var(--titan-blue-dark);
+  color: var(--link);
 }
 
 .community-band {
@@ -465,7 +465,7 @@
 }
 
 .community-inner>div:last-child p {
-  color: var(--silver-soft);
+  color: var(--on-dark-muted);
 }
 
 .community-inner>div:last-child a {
@@ -475,7 +475,7 @@
   width: 42px;
   height: 42px;
   margin-right: 12px;
-  color: var(--light-blue);
+  color: var(--accent);
 }
 
 .community-inner>div:last-child a svg {
@@ -506,8 +506,8 @@
 
 .demo-tag {
   padding: 6px 9px;
-  background: var(--silver-soft);
-  color: var(--steel-gray);
+  background: var(--paper);
+  color: var(--muted);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .1em;
@@ -529,7 +529,7 @@
 }
 
 .admin-form .form-feedback {
-  color: var(--titan-blue-dark);
+  color: var(--link);
 }
 
 @media (max-width: 800px) {
@@ -669,6 +669,7 @@
 
   .form-intro h2 {
     font-size: 46px;
+    overflow-wrap: anywhere;
   }
 
   .merch-item {
@@ -705,7 +706,7 @@
 .calendar-embed {
   position: relative;
   width: 100%;
-  background: var(--white);
+  background: var(--surface);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -715,6 +716,20 @@
   width: 100%;
   height: 650px;
   border: 0;
+  /* Keep Google's embed light so dark mode has a consistent filter input. */
+  color-scheme: light;
+  background: var(--white);
+}
+
+/* Google hosts the iframe; adapt its rendered colors without reloading it. */
+:root[data-theme="dark"] .calendar-embed iframe {
+  filter: invert(.92) hue-rotate(180deg);
+}
+
+@media (forced-colors: active) {
+  :root[data-theme="dark"] .calendar-embed iframe {
+    filter: none;
+  }
 }
 
 @media (max-width: 700px) {
@@ -726,5 +741,5 @@
 .program-block .eyebrow,
 .registration-section .eyebrow,
 .community-band .eyebrow {
-  color: var(--light-blue);
+  color: var(--accent);
 }

@@ -77,8 +77,8 @@ body.has-cart main {
 .qty-btn {
   width: 32px;
   height: 32px;
-  border: 1px solid var(--silver);
-  background: var(--white);
+  border: 1px solid var(--line);
+  background: var(--surface);
   color: var(--ink);
   font-size: 18px;
   line-height: 1;
@@ -99,7 +99,7 @@ body.has-cart main {
   margin-left: 6px;
   border: 0;
   background: none;
-  color: var(--royal-blue);
+  color: var(--link);
   font-size: 13px;
   font-weight: 700;
   text-decoration: underline;
@@ -125,14 +125,14 @@ body.has-cart main {
 .store-card {
   display: flex;
   flex-direction: column;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 4px solid var(--royal-blue);
 }
 
 .store-photo {
   aspect-ratio: 4 / 5;
-  background: var(--silver-soft);
+  background: var(--paper);
   overflow: hidden;
 }
 
@@ -158,7 +158,7 @@ body.has-cart main {
 
 .store-price {
   margin: 0 0 8px;
-  color: var(--royal-blue);
+  color: var(--link);
   font: 700 22px/1 var(--display);
   letter-spacing: .02em;
 }
@@ -171,7 +171,7 @@ body.has-cart main {
 
 .store-sizes {
   margin: 0 0 16px;
-  color: var(--steel-gray);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .08em;
@@ -199,6 +199,7 @@ body.has-cart main {
   border: 0;
   border-top: 4px solid var(--royal-blue);
   color: var(--ink);
+  background: var(--surface);
 }
 
 .reserve-dialog::backdrop {
@@ -238,7 +239,7 @@ body.has-cart main {
 }
 
 .reserve-form .form-feedback {
-  color: var(--titan-blue-dark);
+  color: var(--link);
 }
 
 @media (max-width: 560px) {
@@ -302,7 +303,7 @@ body.has-cart main {
   padding: 0 5px;
   border-radius: 10px;
   background: var(--white);
-  color: var(--titan-blue-dark);
+  color: var(--royal-blue-hover);
   font-size: 12px;
   line-height: 20px;
   text-align: center;

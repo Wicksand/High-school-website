@@ -21,7 +21,7 @@
   display: block;
   padding: 0;
   border: 0;
-  background: var(--silver-soft);
+  background: var(--paper);
   aspect-ratio: 4 / 3;
   overflow: hidden;
   cursor: pointer;
@@ -41,7 +41,7 @@
 }
 
 .gallery-item:focus-visible {
-  outline: 3px solid var(--royal-blue);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 

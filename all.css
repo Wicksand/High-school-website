@@ -2,28 +2,48 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Primary palette: the royal blue matches favicon.svg. */
-  --royal-blue: #00357f;
+  /* Light mode palette (approved). */
+  color-scheme: light;
+  /* Core palette: primary colors, main and secondary accents, and supporting colors. */
+  --royal-blue: #00357f; /* Matches favicon.svg. */
   --royal-blue-rgb: 0, 53, 127;
   --black: #000;
   --white: #fff;
-  /* Secondary palette and soft surfaces. */
+  --accent: #9fc5f8; /* Main light blue accent. */
+  --silver: #d9d9d9; /* Secondary accent for borders and soft surfaces. */
   --dark-blue: #0b182b;
   --dark-blue-rgb: 11, 24, 43;
-  --light-blue: #c4dbf7;
   --steel-gray: #566575;
-  --silver: #c0c6ce;
-  --silver-soft: #e9edf2;
-  --paper: #f4f6f8;
-  --ink: var(--black);
-  --navy: var(--dark-blue);
-  --titan-blue: var(--royal-blue);
-  --titan-blue-dark: #00265c;
-  --muted: var(--steel-gray);
+
+  /* Derive interaction colors and surfaces from the core palette. */
+  --royal-blue-hover: color-mix(in srgb, var(--royal-blue) 75%, var(--black));
+  --paper: color-mix(in srgb, var(--silver) 15%, var(--white));
   --line: var(--silver);
+  --ink: var(--black);
+  --muted: var(--steel-gray);
+  --surface: var(--white);
+  --link: var(--royal-blue);
+  --focus: var(--royal-blue);
+  --page-nav-bg: var(--royal-blue);
+  --page-nav-hover: var(--royal-blue-hover);
+  --on-dark-muted: color-mix(in srgb, var(--silver) 15%, var(--white));
   --display: 'Barlow Condensed',Impact,sans-serif;
   --body: 'Source Sans 3',sans-serif;
   --wrap: 1180px;
+}
+
+/* Dark mode palette: retain the brand colors on deep blue surfaces. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #101c2c;
+  --paper: #0b1422;
+  --ink: #f5f7fa;
+  --muted: #b4c0d0;
+  --line: #40516a;
+  --link: var(--accent);
+  --focus: var(--accent);
+  --page-nav-bg: var(--dark-blue);
+  --page-nav-hover: color-mix(in srgb, var(--dark-blue) 85%, var(--accent));
 }
 
 /* Base elements and layout. */
@@ -34,18 +54,18 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 135px;
-  background: linear-gradient(to bottom, var(--white) 0 100vh, var(--black) 100vh 100%);
+  background: linear-gradient(to bottom, var(--surface) 0 100vh, var(--black) 100vh 100%);
 }
 
 body {
   margin: 0;
   color: var(--ink);
-  background: linear-gradient(to bottom, var(--white) 0 100vh, var(--black) 100vh 100%);
+  background: linear-gradient(to bottom, var(--surface) 0 100vh, var(--black) 100vh 100%);
   font: 16px/1.5 var(--body);
 }
 
 main {
-  background: var(--white);
+  background: var(--surface);
 }
 
 @media (min-width: 801px) {
@@ -81,7 +101,7 @@ textarea {
 
 .district-bar {
   background: var(--black);
-  color: var(--silver-soft);
+  color: var(--on-dark-muted);
   font-size: 12px;
   letter-spacing: .09em;
 }
@@ -101,14 +121,14 @@ textarea {
 /* Reusable typography and buttons. */
 .eyebrow {
   margin: 0 0 11px;
-  color: var(--royal-blue);
+  color: var(--link);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .16em;
 }
 
 .dark-eyebrow {
-  color: var(--royal-blue);
+  color: var(--link);
 }
 
 h1,
@@ -137,7 +157,7 @@ p {
 
 .button-light {
   background: var(--white);
-  color: var(--navy);
+  color: var(--dark-blue);
 }
 
 /* Shared page navigation. */
@@ -145,7 +165,7 @@ p {
   position: sticky;
   top: var(--header-h, 83px);
   z-index: 4;
-  background: var(--royal-blue);
+  background: var(--page-nav-bg);
   color: var(--white);
 }
 
@@ -168,11 +188,11 @@ p {
 
 .quick-links a:hover,
 .quick-links a:focus-visible {
-  background: var(--titan-blue-dark);
+  background: var(--page-nav-hover);
 }
 
 .quick-links span {
-  color: var(--light-blue);
+  color: var(--accent);
   font: 600 14px var(--display);
 }
 
@@ -214,8 +234,8 @@ p {
 .reserve-form select {
   min-height: 42px;
   width: 100%;
-  border: 1px solid var(--silver);
-  background: var(--white);
+  border: 1px solid var(--line);
+  background: var(--surface);
   padding: 8px 10px;
   color: var(--ink);
 }
@@ -244,7 +264,7 @@ p {
 
 .button-red {
   background: var(--white);
-  color: var(--titan-blue-dark);
+  color: var(--royal-blue-hover);
 }
 
 .form-feedback {
@@ -261,7 +281,7 @@ p {
 
 .button-dark:hover,
 .button-dark:focus-visible {
-  background: var(--titan-blue-dark);
+  background: var(--royal-blue-hover);
 }
 
 @media (max-width: 800px) {
@@ -281,7 +301,7 @@ p {
     padding: 12px 18px;
     border: 0;
     border-bottom: 1px solid #ffffff28;
-    background: var(--royal-blue);
+    background: var(--page-nav-bg);
     color: var(--white);
     text-align: center;
     font: inherit;
@@ -377,11 +397,12 @@ p {
 }
 
 .page-hero .eyebrow {
-  color: var(--light-blue);
+  color: var(--accent);
 }
 
 .page-hero h1 {
   margin-bottom: 10px;
+  overflow-wrap: anywhere;
   font: 800 clamp(48px, 7vw, 76px)/.9 var(--display);
   letter-spacing: .015em;
   text-transform: uppercase;
@@ -398,13 +419,13 @@ p {
 .page-hero-copy {
   max-width: 520px;
   margin: 0;
-  color: var(--silver-soft);
+  color: var(--on-dark-muted);
   font-size: 18px;
 }
 
 .button:disabled {
-  background: var(--silver);
-  color: var(--steel-gray);
+  background: var(--line);
+  color: var(--muted);
   cursor: not-allowed;
   transform: none;
 }
@@ -443,7 +464,7 @@ p {
   align-items: center;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--light-blue);
+  border: 1px solid var(--accent);
   border-radius: 3px;
   font-weight: 700;
 }
@@ -457,7 +478,7 @@ p {
 
 #main-nav:focus-visible,
 main[tabindex="-1"]:focus-visible {
-  outline: 3px solid var(--royal-blue);
+  outline: 3px solid var(--focus);
   outline-offset: -3px;
 }
 
@@ -468,7 +489,7 @@ main[tabindex="-1"]:focus-visible {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--white);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 
@@ -478,6 +499,54 @@ main[tabindex="-1"]:focus-visible {
   justify-content: space-between;
   min-height: 83px;
   gap: 28px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.header-main > .brand {
+  margin-right: auto;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--link);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--paper);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  grid-area: 1 / 1;
+}
+
+.theme-icon-sun,
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
 }
 
 .brand {
@@ -507,7 +576,7 @@ main[tabindex="-1"]:focus-visible {
 
 .brand small {
   margin-top: 5px;
-  color: var(--steel-gray);
+  color: var(--muted);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .16em;
@@ -528,7 +597,7 @@ main[tabindex="-1"]:focus-visible {
 .main-nav a:hover,
 .main-nav a:focus-visible,
 .main-nav a[aria-current="page"] {
-  color: var(--royal-blue);
+  color: var(--link);
 }
 
 .menu-toggle {
@@ -548,7 +617,7 @@ main[tabindex="-1"]:focus-visible {
   min-width: 230px;
   overflow: hidden;
   border-radius: 0 0 5px 5px;
-  background: var(--titan-blue);
+  background: var(--page-nav-bg);
   box-shadow: 0 12px 24px rgba(0, 0, 0, .19);
 }
 
@@ -574,12 +643,12 @@ main[tabindex="-1"]:focus-visible {
 
 .page-nav-group .quick-links a:hover,
 .page-nav-group .quick-links a:focus-visible {
-  background: var(--titan-blue-dark);
+  background: var(--page-nav-hover);
 }
 
 .page-nav-group .quick-links span {
   min-width: 20px;
-  color: var(--light-blue);
+  color: var(--accent);
 }
 
 .mobile-drawer,
@@ -628,7 +697,7 @@ main[tabindex="-1"]:focus-visible {
 
 .footer-links a:hover,
 .footer-links a:focus-visible {
-  color: var(--light-blue);
+  color: var(--accent);
 }
 
 /* Sponsor strip at the top of the header */
@@ -694,7 +763,7 @@ main[tabindex="-1"]:focus-visible {
 
 a.sponsor-item:hover,
 a.sponsor-item:focus-visible {
-  color: var(--royal-blue);
+  color: var(--link);
 }
 
 .sponsor-item img {
@@ -724,14 +793,14 @@ a.sponsor-item:focus-visible {
     width: 46px;
     height: 46px;
     padding: 0;
-    border: 1px solid var(--silver);
+    border: 1px solid var(--line);
     border-radius: 5px;
-    background: var(--white);
+    background: var(--surface);
     cursor: pointer;
   }
 
   .menu-toggle:focus-visible {
-    outline: 3px solid rgba(var(--royal-blue-rgb), .35);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -746,7 +815,7 @@ a.sponsor-item:focus-visible {
     width: 100%;
     height: 2px;
     border-radius: 2px;
-    background: var(--titan-blue);
+    background: var(--link);
   }
 
   .main-nav {
@@ -774,7 +843,7 @@ a.sponsor-item:focus-visible {
     width: min(86vw, 360px);
     overflow-y: auto;
     padding: 18px 18px 28px;
-    background: var(--white);
+    background: var(--surface);
     box-shadow: 12px 0 34px #0002;
     transform: translateX(-105%);
     transition: transform .24s ease;
@@ -812,11 +881,11 @@ a.sponsor-item:focus-visible {
 
   .main-nav a {
     padding: 14px 12px;
-    border-top: 1px solid var(--silver-soft);
+    border-top: 1px solid var(--paper);
   }
 
   .main-nav a:last-child {
-    border-bottom: 1px solid var(--silver-soft);
+    border-bottom: 1px solid var(--paper);
   }
 
   .page-nav-group {
@@ -826,7 +895,7 @@ a.sponsor-item:focus-visible {
     min-width: 0;
     overflow: hidden;
     border-radius: 5px;
-    background: var(--titan-blue);
+    background: var(--page-nav-bg);
     box-shadow: none;
   }
 
@@ -834,7 +903,7 @@ a.sponsor-item:focus-visible {
     display: grid;
     grid-template-columns: 1fr;
     padding: 0;
-    background: var(--titan-blue);
+    background: var(--page-nav-bg);
     color: var(--white);
   }
 
@@ -850,7 +919,7 @@ a.sponsor-item:focus-visible {
 
   .drawer-navigation .quick-links a:hover,
   .drawer-navigation .quick-links a:focus-visible {
-    background: var(--titan-blue-dark);
+    background: var(--page-nav-hover);
   }
 
   .drawer-navigation .quick-links a:last-child {
@@ -859,7 +928,7 @@ a.sponsor-item:focus-visible {
 
   .drawer-navigation .quick-links span {
     min-width: 20px;
-    color: var(--light-blue);
+    color: var(--accent);
   }
 
   .brand strong {
@@ -900,4 +969,17 @@ a.sponsor-item:focus-visible {
   .sponsor-track {
     animation: none;
   }
+}
+
+/* Keep both header controls available on narrow phones. */
+@media (max-width: 800px) {
+  .header-main { gap: 12px; }
+}
+
+@media (max-width: 380px) {
+  .header-main > .brand { gap: 8px; }
+  .header-main .brand-mark { width: 32px; }
+  .header-main .brand strong { font-size: 16px; }
+  .header-main .brand small { font-size: 7px; }
+  .header-controls { gap: 4px; }
 }

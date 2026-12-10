@@ -415,6 +415,52 @@ p {
   }
 }
 
+/* Keyboard shortcuts stay above the viewport until a link receives focus. */
+.skip-links {
+  position: fixed;
+  top: 0;
+  left: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 12px;
+  border-radius: 0 0 6px 6px;
+  background: var(--royal-blue);
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+  transform: translateY(calc(-100% - 8px));
+  transition: transform .18s ease;
+}
+
+.skip-links:focus-within {
+  transform: translateY(0);
+}
+
+.skip-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--light-blue);
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.skip-links a:focus {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+  background: var(--white);
+  color: var(--royal-blue);
+}
+
+#main-nav:focus-visible,
+main[tabindex="-1"]:focus-visible {
+  outline: 3px solid var(--royal-blue);
+  outline-offset: -3px;
+}
+
 /* Shared header, navigation, and footer. */
 
 /* Header layout, brand mark, and primary navigation. */

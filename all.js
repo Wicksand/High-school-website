@@ -61,9 +61,21 @@ const PAGE_PATHS = {
 document.body.insertAdjacentHTML('afterbegin', sharedHeader);
 document.body.insertAdjacentHTML('beforeend', sharedFooter);
 
+// Keep keyboard shortcuts first in the tab order on every page.
+const mainContent = document.querySelector('main');
+if (!mainContent.id) mainContent.id = 'main-content';
+if (!mainContent.hasAttribute('tabindex')) mainContent.tabIndex = -1;
+document.body.insertAdjacentHTML('afterbegin', `
+  <nav class="skip-links" aria-label="Page shortcuts">
+    <a href="#main-nav" data-skip="navigation">Skip to navigation</a>
+    <a href="#${mainContent.id}" data-skip="content">Skip to main content</a>
+  </nav>
+`);
+
 // The mobile drawer combines shared site links with any page-specific links.
 const siteHeader = document.querySelector('.site-header');
 const mainNav = document.querySelector('#main-nav');
+mainNav.tabIndex = -1;
 const menuButton = document.querySelector('.menu-toggle');
 const navHome = document.createComment('main navigation placement');
 const mobileDrawer = document.createElement('aside');
@@ -180,6 +192,28 @@ function closeMobileMenu() {
   menuButton.setAttribute('aria-label', 'Open site menu');
 }
 
+document.querySelector('.skip-links').addEventListener('click', (event) => {
+  const link = event.target.closest('a[data-skip]');
+  if (!link) return;
+  event.preventDefault();
+
+  if (link.dataset.skip === 'navigation') {
+    // The navigation lives in a hidden drawer on small screens.
+    if (drawerNav.contains(mainNav)) {
+      mobileDrawer.classList.add('is-open');
+      drawerBackdrop.classList.add('is-open');
+      menuButton.setAttribute('aria-expanded', 'true');
+      menuButton.setAttribute('aria-label', 'Close site menu');
+    }
+    mainNav.focus({ preventScroll: true });
+    mainNav.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+  } else {
+    closeMobileMenu();
+    mainContent.focus({ preventScroll: true });
+    mainContent.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+});
+
 menuButton.addEventListener('click', () => {
   const isOpen = mobileDrawer.classList.toggle('is-open');
   drawerBackdrop.classList.toggle('is-open', isOpen);
@@ -192,7 +226,11 @@ drawerNav.addEventListener('click', (event) => {
   if (event.target.closest('a')) closeMobileMenu();
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeMobileMenu();
+  if (event.key === 'Escape') {
+    const focusInDrawer = mobileDrawer.contains(document.activeElement);
+    closeMobileMenu();
+    if (focusInDrawer) menuButton.focus();
+  }
 });
 window.addEventListener('resize', () => {
   const wasMobile = drawerNav.contains(mainNav);

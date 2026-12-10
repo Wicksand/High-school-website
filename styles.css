@@ -92,11 +92,34 @@ button,
 
 .hero {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 520px;
   display: flex;
   align-items: center;
   color: #fff;
-  background: linear-gradient(90deg,rgba(9,15,25,.9) 0%,rgba(9,15,25,.55) 48%,rgba(9,15,25,.08) 100%),url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2000&q=85') center 48%/cover,#26384c;
+  background-color: var(--navy);
+  background-position: center 48%;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  z-index: -2;
+  background-image: url('main-hero-background.png');
+  background-position: inherit;
+  background-size: cover;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--navy) 0%, rgba(9,15,25,.96) 28%, rgba(9,15,25,.78) 45%, rgba(9,15,25,.3) 65%, rgba(9,15,25,0) 85%);
+  pointer-events: none;
 }
 
 .hero-content {

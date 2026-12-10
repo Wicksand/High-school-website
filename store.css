@@ -1,37 +1,109 @@
-/* Storefront page — builds on the variables and components in styles.css */
+/* Storefront styles. Shared palette, hero, buttons, and forms are in all.css. */
 
-body {
-  background: #fff;
+/* ===== Multi-item reservation ===== */
+
+.reserve-dialog.wide {
+  width: min(540px, calc(100% - 30px));
 }
 
-.page-hero {
-  padding-block: 64px;
-  color: #fff;
-  background: linear-gradient(90deg, rgba(9,15,25,.96), rgba(17,27,42,.85)), #111b2a;
+/* Bar at the bottom of the screen */
+.cart-bar {
+  position: sticky;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px max(18px, calc((100vw - var(--wrap)) / 2));
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  background: var(--dark-blue);
+  color: var(--white);
+  border-top: 3px solid var(--royal-blue);
+  font-weight: 700;
+  box-shadow: 0 -8px 28px rgba(var(--dark-blue-rgb), .28);
 }
 
-.page-hero .eyebrow {
-  color: #c4dbf7;
+.cart-bar[hidden] {
+  display: none;
 }
 
-.page-hero h1 {
-  margin-bottom: 10px;
-  font: 800 clamp(48px, 7vw, 76px)/.9 var(--display);
-  letter-spacing: .015em;
+body.has-cart main {
+  padding-bottom: 72px;
+}
+
+/* List inside the review dialog */
+.cart-list {
+  display: grid;
+}
+
+.cart-empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cart-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cart-line:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-line-name strong {
+  display: block;
+  font: 600 20px/1.05 var(--display);
   text-transform: uppercase;
 }
-.hp-field {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+
+.cart-line-name small {
+  color: var(--muted);
+  font-size: 13px;
 }
-.page-hero-copy {
-  max-width: 520px;
-  margin: 0;
-  color: #e4e7eb;
+
+.cart-line-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--silver);
+  background: var(--white);
+  color: var(--ink);
   font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  background: var(--paper);
+}
+
+.qty-value {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.cart-remove {
+  margin-left: 6px;
+  border: 0;
+  background: none;
+  color: var(--royal-blue);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .store-section {
@@ -53,14 +125,14 @@ body {
 .store-card {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--white);
   border: 1px solid var(--line);
-  border-top: 4px solid var(--red);
+  border-top: 4px solid var(--royal-blue);
 }
 
 .store-photo {
   aspect-ratio: 4 / 5;
-  background: #e9ecf0;
+  background: var(--silver-soft);
   overflow: hidden;
 }
 
@@ -86,7 +158,7 @@ body {
 
 .store-price {
   margin: 0 0 8px;
-  color: var(--red);
+  color: var(--royal-blue);
   font: 700 22px/1 var(--display);
   letter-spacing: .02em;
 }
@@ -99,7 +171,7 @@ body {
 
 .store-sizes {
   margin: 0 0 16px;
-  color: #566170;
+  color: var(--steel-gray);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .08em;
@@ -115,30 +187,22 @@ body {
   filter: grayscale(1);
 }
 
-.button:disabled {
-  background: #d9dde1;
-  color: #657181;
-  cursor: not-allowed;
-  transform: none;
-}
-
 .store-note {
   margin: 28px 0 0;
   color: var(--muted);
   font-size: 13px;
 }
 
-/* Reservation dialog */
 .reserve-dialog {
   width: min(460px, calc(100% - 30px));
   padding: 0;
   border: 0;
-  border-top: 4px solid var(--red);
+  border-top: 4px solid var(--royal-blue);
   color: var(--ink);
 }
 
 .reserve-dialog::backdrop {
-  background: rgba(9, 15, 25, .65);
+  background: rgba(var(--dark-blue-rgb), .65);
 }
 
 .reserve-form {
@@ -173,32 +237,11 @@ body {
   cursor: pointer;
 }
 
-.reserve-form label {
-  display: grid;
-  gap: 5px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.reserve-form input,
-.reserve-form select {
-  min-height: 42px;
-  width: 100%;
-  border: 1px solid #c8cdd2;
-  background: #fff;
-  padding: 8px 10px;
-  color: var(--ink);
-}
-
 .reserve-form .form-feedback {
-  color: var(--red-dark);
+  color: var(--titan-blue-dark);
 }
 
 @media (max-width: 560px) {
-  .page-hero {
-    padding-block: 46px;
-  }
-
   .store-grid {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
@@ -217,31 +260,6 @@ body {
   .store-grid {
     grid-template-columns: 1fr;
   }
-}
-
-/* Reservation bar */
-.cart-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 15;
-  padding-bottom: env(safe-area-inset-bottom, 0);
-  color: #fff;
-  background: #111b2a;
-  border-top: 3px solid var(--red);
-  box-shadow: 0 -8px 28px rgba(9, 15, 25, .28);
-}
-
-.cart-bar {
-  position: sticky;   /* was: fixed */
-  bottom: 0;
-  z-index: 15;
-  padding-bottom: env(safe-area-inset-bottom, 0);
-  color: #fff;
-  background: #111b2a;
-  border-top: 3px solid var(--red);
-  box-shadow: 0 -8px 28px rgba(9, 15, 25, .28);
 }
 
 .cart-bar-inner {
@@ -283,8 +301,8 @@ body {
   height: 20px;
   padding: 0 5px;
   border-radius: 10px;
-  background: #fff;
-  color: var(--red-dark);
+  background: var(--white);
+  color: var(--titan-blue-dark);
   font-size: 12px;
   line-height: 20px;
   text-align: center;
@@ -293,8 +311,8 @@ body {
 .cart-checkout {
   padding: 13px 24px;
   border: 0;
-  background: #fff;
-  color: #111b2a;
+  background: var(--white);
+  color: var(--dark-blue);
   font: 700 15px var(--display, inherit);
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -304,10 +322,9 @@ body {
 
 .cart-checkout:hover,
 .cart-checkout:focus-visible {
-  background: var(--red);
-  color: #fff;
+  background: var(--royal-blue);
+  color: var(--white);
 }
-
 
 @media (max-width: 560px) {
   .cart-bar-inner {

@@ -143,7 +143,7 @@ function updateEdgeBackground() {
   const root = document.documentElement;
   const atBottom = root.scrollHeight > window.innerHeight &&
     window.scrollY >= root.scrollHeight - window.innerHeight - 1;
-  const color = atBottom ? '#090f18' : '#f5f6f8';
+  const color = atBottom ? 'var(--black)' : 'var(--paper)';
 
   root.style.background = color;
   document.body.style.background = color;

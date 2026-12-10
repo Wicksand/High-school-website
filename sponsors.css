@@ -1,4 +1,4 @@
-/* Sponsors page — builds on styles.css and the page hero in store.css */
+/* Sponsors page styles. Shared palette, layout, and hero are in all.css. */
 
 .sponsors-section {
   background: var(--paper);
@@ -19,9 +19,9 @@
 .sponsor-card {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--white);
   border: 1px solid var(--line);
-  border-top: 4px solid var(--red);
+  border-top: 4px solid var(--royal-blue);
 }
 
 .sponsor-logo {
@@ -62,14 +62,14 @@
 
 .sponsor-message {
   margin: 0 0 16px;
-  color: #515d69;
+  color: var(--steel-gray);
   font-size: 15px;
   white-space: pre-line;
 }
 
 .sponsor-visit {
   margin-top: auto;
-  color: var(--red);
+  color: var(--royal-blue);
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;

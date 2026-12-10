@@ -1,4 +1,4 @@
-/* Gallery page — builds on styles.css and the page hero in store.css */
+/* Gallery page styles. Shared palette, layout, and hero are in all.css. */
 
 .gallery-section {
   background: var(--paper);
@@ -21,7 +21,7 @@
   display: block;
   padding: 0;
   border: 0;
-  background: #e9ecf0;
+  background: var(--silver-soft);
   aspect-ratio: 4 / 3;
   overflow: hidden;
   cursor: pointer;
@@ -41,7 +41,7 @@
 }
 
 .gallery-item:focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--royal-blue);
   outline-offset: 2px;
 }
 
@@ -51,8 +51,8 @@
   right: 0;
   bottom: 0;
   padding: 28px 14px 12px;
-  color: #fff;
-  background: linear-gradient(to top, rgba(9,15,25,.85), transparent);
+  color: var(--white);
+  background: linear-gradient(to top, rgba(var(--dark-blue-rgb), .85), transparent);
   font-size: 14px;
   font-weight: 600;
   text-align: left;
@@ -67,8 +67,8 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgba(9, 15, 25, .94);
-  color: #fff;
+  background: rgba(var(--dark-blue-rgb), .94);
+  color: var(--white);
 }
 
 .lightbox[open] {
@@ -79,7 +79,7 @@
 }
 
 .lightbox::backdrop {
-  background: rgba(9, 15, 25, .94);
+  background: rgba(var(--dark-blue-rgb), .94);
 }
 
 .lightbox-figure {
@@ -108,7 +108,7 @@
 }
 
 .lightbox-count {
-  color: #aab4c0;
+  color: var(--silver);
   font-size: 12px;
   letter-spacing: .12em;
 }
@@ -117,7 +117,7 @@
 .lightbox-nav {
   border: 0;
   background: rgba(255, 255, 255, .12);
-  color: #fff;
+  color: var(--white);
   line-height: 1;
   cursor: pointer;
 }

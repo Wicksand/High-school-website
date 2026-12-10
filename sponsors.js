@@ -78,7 +78,7 @@
     if (s.message) body.appendChild(el('p', 'sponsor-message', s.message));
 
     if (/^https?:\/\//i.test(s.link)) {
-      const a = el('a', 'sponsor-visit', 'Visit website →');
+      const a = el('a', 'sponsor-visit page-link', 'Visit website →');
       a.href = s.link;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';

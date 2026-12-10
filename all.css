@@ -145,6 +145,8 @@ p {
   min-height: 46px;
   padding: 10px 19px;
   border: 0;
+  background: var(--royal-blue);
+  color: var(--white);
   text-decoration: none;
   font-weight: 700;
   cursor: pointer;
@@ -158,6 +160,92 @@ p {
 .button-light {
   background: var(--white);
   color: var(--dark-blue);
+}
+
+/* Connected view controls, visually separate from page action buttons. */
+.view-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.view-switch-option {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  min-width: 110px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s, color .18s, box-shadow .18s;
+}
+
+.view-switch-option svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.view-switch-option:hover {
+  background: var(--surface);
+  color: var(--link);
+}
+
+.view-switch-option[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--link);
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12), inset 0 -3px 0 var(--link);
+}
+
+.view-switch-option:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 801px) {
+  .view-switch {
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    background: var(--surface);
+  }
+
+  .view-switch-option {
+    min-width: 85px;
+    padding: 10px 15px;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .view-switch-option svg {
+    display: none;
+  }
+
+  .view-switch-option[aria-pressed="true"] {
+    background: var(--page-nav-bg);
+    color: var(--white);
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .view-switch-option {
+    min-height: 58px;
+    min-width: 0;
+    padding: 14px 12px;
+  }
 }
 
 /* Shared page navigation. */
@@ -282,6 +370,185 @@ p {
 .button-dark:hover,
 .button-dark:focus-visible {
   background: var(--royal-blue-hover);
+}
+
+/* Reusable content actions. Use .page-link on anchors and .button on buttons.
+   Add --emphasized for primary actions, or --icon for desktop icon links. */
+.page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: .2em;
+  transition: background .18s, color .18s, transform .18s;
+}
+
+.page-link:hover {
+  text-decoration: underline;
+}
+
+.button:focus-visible,
+.page-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Context for actions placed on a dark or royal blue section. */
+.actions-on-dark {
+  --action-bg: color-mix(in srgb, var(--dark-blue) 85%, var(--accent));
+  --action-text: var(--white);
+  --action-border: var(--accent);
+  --action-hover-bg: var(--accent);
+  --action-hover-text: var(--dark-blue);
+  --emphasized-bg: var(--white);
+  --emphasized-text: var(--royal-blue-hover);
+  --focus: var(--accent);
+}
+
+.button--secondary {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--link);
+}
+
+.button--secondary:hover,
+.button--secondary:focus-visible {
+  background: var(--paper);
+  color: var(--link);
+}
+
+.button--emphasized,
+.page-link--emphasized {
+  min-height: 46px;
+  padding: 10px 19px;
+  border: 0;
+  background: var(--emphasized-bg, var(--royal-blue));
+  color: var(--emphasized-text, var(--white));
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button--emphasized:hover,
+.page-link--emphasized:hover,
+.button--emphasized:focus-visible,
+.page-link--emphasized:focus-visible {
+  background: var(--action-hover-bg, var(--royal-blue-hover));
+  color: var(--action-hover-text, var(--white));
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.page-link--icon {
+  width: 50px;
+  height: 50px;
+  color: var(--accent);
+}
+
+.page-link--icon svg {
+  display: block;
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.page-link--icon .page-link-label {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .button,
+  .page-link {
+    min-height: 58px;
+    padding: 14px 16px;
+    border: 1px solid var(--action-border, var(--line));
+    border-radius: 6px;
+    background: var(--action-bg, var(--surface));
+    color: var(--action-text, var(--link));
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .button:hover,
+  .page-link:hover,
+  .button:focus-visible,
+  .page-link:focus-visible {
+    background: var(--action-hover-bg, var(--paper));
+    color: var(--action-hover-text, var(--link));
+    text-decoration: none;
+  }
+
+  .action-group > .page-link,
+  .action-group > .button {
+    flex: 1 1 140px;
+  }
+
+  .action-group--emphasized {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .action-group--emphasized > .page-link,
+  .action-group--emphasized > .button {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
+  .page-link--icon {
+    width: auto;
+    height: auto;
+  }
+
+  .page-link--icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .page-link--icon .page-link-label {
+    display: inline;
+  }
+
+  .button--emphasized,
+  .page-link--emphasized {
+    min-height: 68px;
+    padding: 18px 22px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background: var(--emphasized-bg, var(--royal-blue));
+    color: var(--emphasized-text, var(--white));
+    box-shadow: 0 5px 0 rgba(0, 0, 0, .25);
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .button--emphasized:hover,
+  .page-link--emphasized:hover,
+  .button--emphasized:focus-visible,
+  .page-link--emphasized:focus-visible {
+    background: var(--action-hover-bg, var(--royal-blue-hover));
+    color: var(--action-hover-text, var(--white));
+  }
+}
+
+.button:disabled {
+  background: var(--line);
+  color: var(--muted);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
 }
 
 @media (max-width: 800px) {
@@ -423,12 +690,7 @@ p {
   font-size: 18px;
 }
 
-.button:disabled {
-  background: var(--line);
-  color: var(--muted);
-  cursor: not-allowed;
-  transform: none;
-}
+
 
 @media (max-width: 560px) {
   .page-hero {

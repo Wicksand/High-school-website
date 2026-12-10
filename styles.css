@@ -120,24 +120,10 @@
   font-size: 18px;
 }
 
-.view-toggle {
-  display: flex;
-  border: 1px solid var(--line);
-}
-
-.view-toggle button {
-  min-width: 85px;
-  padding: 10px 15px;
-  border: 0;
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.view-toggle button.is-active {
-  background: var(--royal-blue);
-  color: var(--white);
+@media (max-width: 800px) {
+  .view-toggle {
+    width: 100%;
+  }
 }
 
 .schedule-controls {
@@ -334,8 +320,6 @@
 }
 
 #box {
-  display: flex;
-  align-items: center;
   justify-content: center;
   min-height: 100%;
 }
@@ -468,20 +452,11 @@
   color: var(--on-dark-muted);
 }
 
-.community-inner>div:last-child a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  margin-right: 12px;
-  color: var(--accent);
-}
-
-.community-inner>div:last-child a svg {
-  display: block;
-  width: 24px;
-  height: 24px;
+/* Spacing belongs to the About section; action appearance is shared in all.css. */
+@media (max-width: 800px) {
+  .social-links {
+    margin-top: 28px;
+  }
 }
 
 .admin-section {

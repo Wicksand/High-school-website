@@ -69,15 +69,22 @@
 
 .sponsor-visit {
   margin-top: auto;
-  color: var(--link);
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
+  align-self: start;
 }
 
-.sponsor-visit:hover,
-.sponsor-visit:focus-visible {
-  text-decoration: underline;
+@media (max-width: 800px) {
+  .sponsor-body {
+    gap: 16px;
+  }
+
+  .sponsor-body h3,
+  .sponsor-message {
+    margin: 0;
+  }
+
+  .sponsor-visit {
+    align-self: stretch;
+  }
 }
 
 @media (max-width: 560px) {

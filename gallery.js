@@ -88,6 +88,8 @@ async function loadGallery() {
     btn.setAttribute('aria-label', 'View larger: ' + (p.caption || p.alt || 'photo ' + (i + 1)));
 
     const img = document.createElement('img');
+    // Drive can return a blocked response when an embedded image sends a referrer.
+    img.referrerPolicy = 'no-referrer';
     img.src = imageUrl(p.link, 600);
     img.alt = p.alt;
     img.loading = 'lazy';
@@ -109,6 +111,7 @@ let current = 0;
 function showPhoto(i) {
   current = (i + photos.length) % photos.length;
   const p = photos[current];
+  lightboxImg.referrerPolicy = 'no-referrer';
   lightboxImg.src = imageUrl(p.link, 1600);
   lightboxImg.alt = p.alt;
   lightboxCaption.textContent = p.caption;

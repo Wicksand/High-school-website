@@ -18,6 +18,8 @@
   /* Derive interaction colors and surfaces from the core palette. */
   --royal-blue-hover: color-mix(in srgb, var(--royal-blue) 75%, var(--black));
   --paper: color-mix(in srgb, var(--silver) 15%, var(--white));
+  --sponsor-bg: var(--royal-blue);
+  --sponsor-text: var(--white);
   --line: var(--silver);
   --ink: var(--black);
   --muted: var(--steel-gray);
@@ -37,6 +39,7 @@
   color-scheme: dark;
   --surface: #101c2c;
   --paper: #0b1422;
+  --sponsor-bg: color-mix(in srgb, var(--dark-blue) 75%, var(--accent));
   --ink: #f5f7fa;
   --muted: #b4c0d0;
   --line: #40516a;
@@ -964,8 +967,9 @@ main[tabindex="-1"]:focus-visible {
 /* Shared branded footer and external school links. */
 .site-footer {
   padding-block: 22px;
-  background: var(--black);
-  color: var(--white);
+  background: var(--surface);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 .footer-inner {
@@ -984,7 +988,7 @@ main[tabindex="-1"]:focus-visible {
 }
 
 .brand-footer small {
-  color: var(--silver);
+  color: inherit;
 }
 
 .footer-links {
@@ -994,7 +998,7 @@ main[tabindex="-1"]:focus-visible {
 }
 
 .footer-links a {
-  color: var(--white);
+  color: inherit;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
@@ -1002,12 +1006,12 @@ main[tabindex="-1"]:focus-visible {
 
 .footer-links a:hover,
 .footer-links a:focus-visible {
-  color: var(--accent);
+  color: var(--link);
 }
 
 /* Sponsor strip at the top of the header */
 .sponsor-bar {
-  background: var(--paper);
+  background: var(--sponsor-bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1024,7 +1028,7 @@ main[tabindex="-1"]:focus-visible {
 
 .sponsor-label {
   flex: none;
-  color: var(--muted);
+  color: var(--sponsor-text);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .16em;
@@ -1059,7 +1063,7 @@ main[tabindex="-1"]:focus-visible {
   flex: none;
   height: 44px;
   margin-right: 48px;
-  color: var(--ink);
+  color: var(--sponsor-text);
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
@@ -1068,7 +1072,7 @@ main[tabindex="-1"]:focus-visible {
 
 a.sponsor-item:hover,
 a.sponsor-item:focus-visible {
-  color: var(--link);
+  color: var(--accent);
 }
 
 .sponsor-item img {

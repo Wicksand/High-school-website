@@ -35,7 +35,7 @@ const sharedFooter = `
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="brand brand-footer" href="index.html#home" aria-label="Thunder Ridge Football home">
-        <img class="brand-mark" src="favicon_white.svg?" alt="" aria-hidden="true">
+        <img class="brand-mark" data-theme-logo="favicon_black.svg" src="favicon_black.svg" alt="" aria-hidden="true">
         <span><strong>THUNDER RIDGE FOOTBALL</strong><small>BOOSTER CLUB</small></span>
       </a>
       <nav class="footer-links" aria-label="External school links">
@@ -83,7 +83,9 @@ function applyTheme() {
   document.documentElement.dataset.theme = theme;
   themeToggle.setAttribute('aria-checked', String(isDark));
   themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-  document.querySelector('[data-theme-logo]').src = isDark ? 'favicon_white.svg' : 'favicon.svg';
+  document.querySelectorAll('[data-theme-logo]').forEach((logo) => {
+    logo.src = isDark ? 'favicon_white.svg' : (logo.dataset.themeLogo || 'favicon.svg');
+  });
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) themeMeta.content = isDark ? '#101c2c' : '#00357f';
 }
@@ -197,7 +199,7 @@ function updateEdgeBackground() {
   const root = document.documentElement;
   const atBottom = root.scrollHeight > window.innerHeight &&
     window.scrollY >= root.scrollHeight - window.innerHeight - 1;
-  const color = atBottom ? 'var(--black)' : 'var(--paper)';
+  const color = atBottom ? 'var(--surface)' : 'var(--sponsor-bg)';
 
   root.style.background = color;
   document.body.style.background = color;

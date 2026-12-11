@@ -19,7 +19,7 @@
   gap: 16px;
   padding: 12px max(18px, calc((100vw - var(--wrap)) / 2));
   padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  background: var(--dark-blue);
+  background: var(--royal-blue);
   color: var(--white);
   border-top: 3px solid var(--royal-blue);
   font-weight: 700;
@@ -28,6 +28,10 @@
 
 .cart-bar[hidden] {
   display: none;
+}
+
+:root[data-theme="dark"] .cart-bar {
+  background: var(--dark-blue);
 }
 
 /* List inside the review dialog */
@@ -359,7 +363,57 @@
 
 }
 
+.store-scroll-hint {
+  display: none;
+}
+
 @media (max-width: 800px) {
+  .page-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-block: 32px 80px;
+    min-height: calc(100vh - var(--header-h, 72px) - var(--reservation-bar-h, 0px));
+    min-height: calc(100svh - var(--header-h, 72px) - var(--reservation-bar-h, 0px));
+    min-height: calc(100dvh - var(--header-h, 72px) - var(--reservation-bar-h, 0px));
+  }
+
+  .store-scroll-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: calc(100% - 32px);
+    margin: 0;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+
+  .store-scroll-hint.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 6px);
+  }
+
+  .store-scroll-hint svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cart-bar {
+    --cart-action-gap: 16px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
   .reserve-form {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -375,7 +429,7 @@
   .cart-bar-inner {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: var(--cart-action-gap);
   }
 
   .cart-summary {
@@ -390,5 +444,8 @@
   .cart-checkout {
     width: 100%;
     gap: 10px;
+    min-height: 58px;
+    padding: 14px 18px;
+    font-size: 16px;
   }
 }

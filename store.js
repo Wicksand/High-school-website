@@ -114,12 +114,21 @@ const cartCount = document.querySelector('#cart-count');
 
 const cartBadge = document.querySelector('#cart-badge');
 
+// Reserve exactly the visible bar's height in the mobile storefront hero.
+function syncReservationBarHeight() {
+  const height = cartBar.hidden ? 0 : cartBar.getBoundingClientRect().height;
+  document.documentElement.style.setProperty('--reservation-bar-h', height + 'px');
+}
+
+new ResizeObserver(syncReservationBarHeight).observe(cartBar);
+
 function updateCartBar() {
   const n = totalQty();
   cartBar.hidden = n === 0;
   document.body.classList.toggle('has-cart', n > 0);
   cartBadge.textContent = n;
   cartCount.textContent = n + (n === 1 ? ' item' : ' items') + ' reserved';
+  syncReservationBarHeight();
 }
 
 // Drops saved lines for items that were removed, sold out, or had their sizes changed
@@ -374,6 +383,16 @@ reviewForm.addEventListener('submit', async (e) => {
     reviewSubmit.disabled = !cart.length;
   }
 });
+
+// A mobile cue at the hero's foot disappears once browsing begins.
+const storeScrollHint = document.querySelector('.store-scroll-hint');
+function updateStoreScrollHint() {
+  const hidden = window.scrollY > 24;
+  storeScrollHint.classList.toggle('is-hidden', hidden);
+  storeScrollHint.setAttribute('aria-hidden', String(hidden));
+}
+window.addEventListener('scroll', updateStoreScrollHint, { passive: true });
+updateStoreScrollHint();
 
 updateCartBar();
 loadStore();

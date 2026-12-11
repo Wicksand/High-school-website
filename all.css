@@ -1349,14 +1349,19 @@ a.sponsor-item:focus-visible {
     padding: 12px;
     border: 1px solid var(--accent);
     border-radius: 6px;
-    background: var(--royal-blue);
-    color: var(--white);
+    background: var(--surface);
+    color: var(--link);
     box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
     cursor: pointer;
   }
 
   .back-to-top:hover {
-    background: var(--royal-blue-hover);
+    background: var(--paper);
+  }
+
+  :root[data-theme="dark"] .back-to-top {
+    border-color: var(--line);
+    color: var(--line);
   }
 
   .back-to-top:focus-visible {

@@ -86,8 +86,12 @@ function applyTheme() {
   document.querySelectorAll('[data-theme-logo]').forEach((logo) => {
     logo.src = isDark ? 'favicon_white.svg' : (logo.dataset.themeLogo || 'favicon.svg');
   });
+  updateHeaderAppearance();
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeMeta) themeMeta.content = isDark ? '#101c2c' : '#00357f';
+  if (themeMeta) {
+    const palette = getComputedStyle(document.documentElement);
+    themeMeta.content = palette.getPropertyValue(isDark ? '--surface' : '--royal-blue').trim();
+  }
 }
 
 applyTheme();
@@ -228,6 +232,35 @@ function syncHeaderHeight() {
 
 new ResizeObserver(syncHeaderHeight).observe(siteHeader);
 syncHeaderHeight();
+
+// On light desktop pages, change the sticky header once it covers the hero's end.
+function updateHeaderAppearance() {
+  const header = document.querySelector('.site-header');
+  const hero = document.querySelector('main > .hero, main > .page-hero');
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const pastHero = !!hero && !isDark && window.matchMedia('(min-width: 801px)').matches &&
+    hero.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom;
+  header.classList.toggle('is-past-hero', pastHero);
+
+  const logo = header.querySelector('[data-theme-logo]');
+  const source = isDark || pastHero ? 'favicon_white.svg' : (logo.dataset.themeLogo || 'favicon.svg');
+  if (logo.getAttribute('src') !== source) logo.src = source;
+}
+
+let headerAppearanceFrame = 0;
+function scheduleHeaderAppearance() {
+  if (headerAppearanceFrame) return;
+  headerAppearanceFrame = requestAnimationFrame(() => {
+    headerAppearanceFrame = 0;
+    updateHeaderAppearance();
+  });
+}
+
+window.addEventListener('scroll', scheduleHeaderAppearance, { passive: true });
+window.addEventListener('resize', scheduleHeaderAppearance);
+const pageHero = document.querySelector('main > .hero, main > .page-hero');
+if (pageHero) new ResizeObserver(scheduleHeaderAppearance).observe(pageHero);
+updateHeaderAppearance();
 
 function closeMobileMenu() {
   mobileDrawer.classList.remove('is-open');

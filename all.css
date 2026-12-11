@@ -18,7 +18,7 @@
   /* Derive interaction colors and surfaces from the core palette. */
   --royal-blue-hover: color-mix(in srgb, var(--royal-blue) 75%, var(--black));
   --paper: color-mix(in srgb, var(--silver) 15%, var(--white));
-  --sponsor-bg: var(--royal-blue);
+  --sponsor-bg: color-mix(in srgb, var(--dark-blue) 75%, var(--accent));
   --sponsor-text: var(--white);
   --line: var(--silver);
   --ink: var(--black);
@@ -39,7 +39,6 @@
   color-scheme: dark;
   --surface: #101c2c;
   --paper: #0b1422;
-  --sponsor-bg: color-mix(in srgb, var(--dark-blue) 75%, var(--accent));
   --ink: #f5f7fa;
   --muted: #b4c0d0;
   --line: #40516a;

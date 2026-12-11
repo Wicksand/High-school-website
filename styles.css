@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   color: var(--white);
-  background-color: var(--dark-blue);
+  background-color: var(--royal-blue);
   background-position: center 48%;
 }
 
@@ -34,7 +34,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, var(--dark-blue) 0%, rgba(var(--dark-blue-rgb), .96) 28%, rgba(var(--dark-blue-rgb), .78) 45%, rgba(var(--dark-blue-rgb), .3) 65%, rgba(var(--dark-blue-rgb), 0) 85%);
+  background: linear-gradient(90deg, var(--royal-blue) 0%, rgba(var(--royal-blue-rgb), .96) 28%, rgba(var(--royal-blue-rgb), .78) 45%, rgba(var(--royal-blue-rgb), .3) 65%, rgba(var(--royal-blue-rgb), 0) 85%);
   pointer-events: none;
 }
 

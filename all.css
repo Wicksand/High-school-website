@@ -705,7 +705,7 @@ p {
 .page-hero {
   padding-block: 64px;
   color: var(--white);
-  background: linear-gradient(90deg, rgba(var(--dark-blue-rgb), .96), rgba(var(--dark-blue-rgb), .85)), var(--dark-blue);
+  background: var(--royal-blue);
 }
 
 .page-hero .eyebrow {

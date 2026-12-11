@@ -17,6 +17,7 @@ const sharedHeader = `
         <a href="storefront.html" data-page="storefront">Storefront</a>
         <a href="gallary.html" data-page="gallery">Gallery</a>
         <a href="sponsors.html" data-page="sponsors">Sponsors</a>
+        <a href="https://teamsideline.com/sites/thunderridgegridkids" data-page="gridkids" target="_blank" rel="noopener noreferrer" aria-label="Grid Kids (opens in a new tab)">Grid Kids <span aria-hidden="true">↗</span></a>
       </nav>
       <div class="header-controls">
         <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch to dark mode">

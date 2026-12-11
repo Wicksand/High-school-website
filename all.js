@@ -67,6 +67,49 @@ const PAGE_PATHS = {
 document.body.insertAdjacentHTML('afterbegin', sharedHeader);
 document.body.insertAdjacentHTML('beforeend', sharedFooter);
 
+// Shared mobile shortcut; keep it clear of the storefront reservation bar.
+document.body.insertAdjacentHTML('beforeend', `
+  <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+  </button>
+`);
+const backToTop = document.querySelector('.back-to-top');
+const reservationBar = document.querySelector('#cart-bar');
+let backToTopFrame = 0;
+
+function updateBackToTop() {
+  backToTop.hidden = !window.matchMedia('(max-width: 800px)').matches || window.scrollY < 300;
+  let lift = 0;
+  if (!backToTop.hidden && reservationBar && !reservationBar.hidden) {
+    const rect = reservationBar.getBoundingClientRect();
+    const previousLift = parseFloat(backToTop.style.getPropertyValue('--back-to-top-lift')) || 0;
+    const baseBottom = parseFloat(getComputedStyle(backToTop).bottom) - previousLift;
+    const buttonTop = window.innerHeight - baseBottom - backToTop.offsetHeight;
+    if (rect.bottom > buttonTop && rect.top < window.innerHeight - baseBottom) {
+      lift = Math.max(0, window.innerHeight - rect.top);
+    }
+  }
+  backToTop.style.setProperty('--back-to-top-lift', lift + 'px');
+}
+
+function scheduleBackToTop() {
+  if (backToTopFrame) return;
+  backToTopFrame = requestAnimationFrame(() => {
+    backToTopFrame = 0;
+    updateBackToTop();
+  });
+}
+
+window.addEventListener('scroll', scheduleBackToTop, { passive: true });
+window.addEventListener('resize', scheduleBackToTop);
+if (reservationBar) new ResizeObserver(scheduleBackToTop).observe(reservationBar);
+backToTop.addEventListener('click', () => {
+  document.querySelector('.site-header .brand').focus({ preventScroll: true });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+});
+updateBackToTop();
+
 // Follow the browser preference until the visitor chooses a mode.
 const themeStorageKey = 'tr-color-mode';
 const browserTheme = window.matchMedia('(prefers-color-scheme: dark)');

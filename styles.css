@@ -120,7 +120,36 @@
   font-size: 18px;
 }
 
+.schedule-heading {
+  gap: 24px;
+}
+
+.schedule-calendar-link {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.schedule-calendar-link:hover,
+.schedule-calendar-link:focus-visible {
+  color: var(--dark-blue);
+  text-decoration: none;
+}
+
+:root[data-theme="dark"] .schedule-calendar-link:hover,
+:root[data-theme="dark"] .schedule-calendar-link:focus-visible {
+  color: var(--white);
+}
+
 @media (max-width: 800px) {
+  .schedule-heading {
+    gap: 15px;
+  }
+
+  .schedule-calendar-link {
+    width: 100%;
+    margin-left: 0;
+  }
+
   .view-toggle {
     width: 100%;
   }
